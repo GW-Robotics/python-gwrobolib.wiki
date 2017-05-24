@@ -6,7 +6,7 @@ gwrobolib has the ability to use a gamepad connected to a computer with Python i
 2. Disable PNAT by running `sudo nano /etc/Bluetooth/main.conf` then adding the following line near the top: `DisablePlugins = pnat`
 3. Make the Pi discoverable by typing `sudo hciconfig hci0 piscan`
 4. Pair the Pi with the computer
-5. Change directories to the gwrobolib directory and run `./connect-controller.sh`
+5. Change directories to the gwrobolib directory and run `./connect-controller.sh` At this point you can run `minicom -D /dev/rfcomm0` and check using a Bluetooth terminal that the devices are connected and sending information back and forth.
 
 Optional: To make the Pi search for the driver station on startup, run `sudo nano /etc/rc.local` and add the following lines:
 ```
