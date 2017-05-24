@@ -1,4 +1,19 @@
-Connecting to the Raspberry Pi is a relatively simple process. Regardless of operating system, you should connect the Raspberry Pi with an Ethernet cable to the computer you are using. From there, the process is slightly different by operating system. Once connected, you can SSH into the Raspberry Pi with the address `pi@robotics-pi.local`. 
+Connecting to the Raspberry Pi is a relatively simple process. Regardless of operating system, you should connect the Raspberry Pi with an Ethernet cable to the computer you are using. From there, the process is slightly different by operating system. Once connected, you can SSH into the Raspberry Pi with the address `pi@robotics-pi.local`.
+
+## Bluetooth
+gwrobolib has the ability to use a gamepad connected to a computer with Python installed using the Pi 3's built-in Bluetooth. To get this functionality, the following steps should be taken:
+1. Ensure the Pi has the correct packages installed by running `sudo apt-get install bluez minicom`
+2. Disable PNAT by running `sudo nano /etc/Bluetooth/main.conf` then adding the following line near the top: `DisablePlugins = pnat`
+3. Make the Pi discoverable by typing `sudo hciconfig hci0 piscan`
+4. Pair the Pi with the computer
+5. Change directories to the gwrobolib directory and run `./connect-controller.sh`
+
+Optional: To make the Pi search for the driver station on startup, run `sudo nano /etc/rc.local` and add the following lines:
+```
+printf "Adding SPP and listening on rfcomm0\n"
+sdptool add sp; rfcomm listen hci0 > /dev/null 2>&1 &
+```
+6. Run the serialdriverstation.py script from the computer with the gamepad plugged in
 
 ## Windows
 Windows does not come with the SSH command line tool, so you will need to download [PuTTY](http://www.putty.org/). SSH will allow you to access the Raspberry Pi command line.
